@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Services Offered</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9952a;
+  --gold-light:#e8b84b;
+  --gold-dim:#7a5a1a;
+  --bg-deep:#080f18;
+  --bg-card:#0e1a27;
+  --bg-card-hover:#122033;
+  --border:#1c2e42;
+  --text-primary:#e8e0d0;
+  --text-muted:#7a8a9a;
+  --text-dim:#4a5a6a;
+}
+html,body{
+  min-height:100%;
+  background:var(--bg-deep);
+  color:var(--text-primary);
+  font-family:Georgia,'Times New Roman',serif;
+}
+body{
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%,rgba(180,130,30,0.08) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 110%,rgba(180,130,30,0.05) 0%,transparent 50%);
+}
+.page-wrapper{
+  max-width:960px;
+  margin:0 auto;
+  padding:60px 32px 80px;
+}
+.eyebrow{
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.eyebrow::before{
+  content:'';
+  display:inline-block;
+  width:28px;height:1px;
+  background:var(--gold);
+}
+h1{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(34px,6vw,54px);
+  font-weight:700;
+  line-height:1.1;
+  color:#f0e8d8;
+  margin-bottom:16px;
+}
+h1 em{font-style:normal;color:var(--gold)}
+.subtitle{
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  font-weight:400;
+  color:var(--text-muted);
+  line-height:1.8;
+  max-width:420px;
+  letter-spacing:0.3px;
+  margin-bottom:36px;
+}
+.divider{
+  width:60px;height:1px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  margin-bottom:36px;
+}
+.tabs{
+  display:flex;
+  gap:4px;
+  flex-wrap:wrap;
+  margin-bottom:32px;
+  border-bottom:1px solid var(--border);
+}
+.tab-btn{
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  padding:10px 22px 12px;
+  border:none;
+  background:transparent;
+  color:var(--text-dim);
+  cursor:pointer;
+  position:relative;
+  transition:color 0.25s;
+  outline:none;
+  margin-bottom:-1px;
+}
+.tab-btn::after{
+  content:'';
+  position:absolute;
+  bottom:-1px;left:0;right:0;
+  height:2px;
+  background:var(--gold);
+  transform:scaleX(0);
+  transition:transform 0.25s ease;
+}
+.tab-btn.active{color:var(--gold)}
+.tab-btn.active::after{transform:scaleX(1)}
+.tab-btn:not(.active):hover{color:var(--text-primary)}
+.panel{display:none}
+.panel.active{
+  display:block;
+  animation:fadeUp 0.3s ease;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+@media(max-width:560px){
+  .services-grid{grid-template-columns:1fr}
+}
+.service-item{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-left:2px solid var(--gold-dim);
+  border-radius:4px;
+  padding:16px 18px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  transition:background 0.2s,border-left-color 0.2s,transform 0.2s;
+  cursor:default;
+}
+.service-item:hover{
+  background:var(--bg-card-hover);
+  border-left-color:var(--gold);
+  transform:translateX(3px);
+}
+.service-dot{
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--gold);
+  flex-shrink:0;
+  opacity:0.7;
+  transition:opacity 0.2s;
+}
+.service-item:hover .service-dot{opacity:1}
+.service-item span{
+  font-family:Arial,sans-serif;
+  font-size:12.5px;
+  font-weight:400;
+  letter-spacing:0.2px;
+  color:#b8c8d8;
+  line-height:1.5;
+}
+.footer-line{
+  margin-top:56px;
+  padding-top:24px;
+  border-top:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.footer-line p{
+  font-family:Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1.5px;
+  color:var(--text-dim);
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.footer-line::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,var(--border),transparent);
+}
+.ornament{
+  position:fixed;top:0;right:0;
+  width:180px;height:180px;
+  pointer-events:none;
+  opacity:0.06;
+}
+</style>
+</head>
+<body>
+
+<svg class="ornament" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M180 0 L180 180 L0 180" stroke="#c9952a" stroke-width="0.8"/>
+  <path d="M180 40 L180 180 L40 180" stroke="#c9952a" stroke-width="0.8"/>
+  <path d="M180 80 L180 180 L80 180" stroke="#c9952a" stroke-width="0.8"/>
+  <circle cx="180" cy="180" r="60" stroke="#c9952a" stroke-width="0.6"/>
+  <circle cx="180" cy="180" r="100" stroke="#c9952a" stroke-width="0.4"/>
+</svg>
+
+<div class="page-wrapper">
+
+  <div class="eyebrow">What I Do</div>
+  <h1>Services <em>Offered</em></h1>
+  <p class="subtitle">A comprehensive suite of virtual assistant and marketing services tailored to your business needs.</p>
+  <div class="divider"></div>
+
+  <div class="tabs" role="tablist" aria-label="Service categories">
+    <button class="tab-btn active" role="tab" aria-selected="true"  onclick="switchTab('executive',this)">Executive Support</button>
+    <button class="tab-btn"        role="tab" aria-selected="false" onclick="switchTab('facebook',this)">Facebook Ads</button>
+    <button class="tab-btn"        role="tab" aria-selected="false" onclick="switchTab('operations',this)">Operations</button>
+  </div>
+
+  <div id="panel-executive" class="panel active" role="tabpanel">
+    <div class="services-grid">
+      <div class="service-item"><div class="service-dot"></div><span>Calendar &amp; Email Management (Inbox Zero)</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Reports, Documentation &amp; Tracking</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Task &amp; Workflow Coordination</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Data Organization &amp; Research</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Lead Generation (Apollo.io)</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Customer Support (B2B / Order Handling)</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Spreadsheet &amp; Report Management</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Data Security &amp; Confidentiality</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Social Media Management</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Executive Assistant Training Support</span></div>
+    </div>
+  </div>
+
+  <div id="panel-facebook" class="panel" role="tabpanel">
+    <div class="services-grid">
+      <div class="service-item"><div class="service-dot"></div><span>Ad Campaign Setup &amp; Management</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Audience Research &amp; Targeting</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Ad Copywriting &amp; Creative Briefs</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>A/B Testing &amp; Optimization</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Retargeting &amp; Lookalike Audiences</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Performance Reporting &amp; Analytics</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Pixel Setup &amp; Conversion Tracking</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Budget Monitoring &amp; Scaling</span></div>
+    </div>
+  </div>
+
+  <div id="panel-operations" class="panel" role="tabpanel">
+    <div class="services-grid">
+      <div class="service-item"><div class="service-dot"></div><span>Standard Operating Procedure (SOP) Creation</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Process Mapping &amp; Documentation</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Project Coordination &amp; Tracking</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Vendor &amp; Supplier Management</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Procurement &amp; Purchase Order Handling</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Tools &amp; System Administration</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Team Onboarding Support</span></div>
+      <div class="service-item"><div class="service-dot"></div><span>Compliance &amp; Record Keeping</span></div>
+    </div>
+  </div>
+
+  <div class="footer-line">
+    <p>Rudith Alingasa &mdash; Virtual Assistant &amp; EA</p>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-btn').forEach(function(b){
+    b.classList.remove('active');
+    b.setAttribute('aria-selected','false');
+  });
+  document.querySelectorAll('.panel').forEach(function(p){
+    p.classList.remove('active');
+  });
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected','true');
+  document.getElementById('panel-'+id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
