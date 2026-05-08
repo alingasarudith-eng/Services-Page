@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Luxury Interactive Services</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#0b0b0f;
+      color:white;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    .services-section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h1{
+      font-size:52px;
+      font-weight:700;
+      margin-bottom:15px;
+      background:linear-gradient(to right,#ffffff,#bfa46f);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .section-title p{
+      color:#b5b5b5;
+      font-size:18px;
+    }
+
+    /* BUTTONS */
+
+    .service-tabs{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-bottom:50px;
+    }
+
+    .tab-btn{
+      padding:14px 28px;
+      border:none;
+      border-radius:50px;
+      background:rgba(255,255,255,0.06);
+      color:white;
+      cursor:pointer;
+      transition:0.4s ease;
+      font-size:15px;
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .tab-btn:hover{
+      transform:translateY(-3px);
+      background:#bfa46f;
+      color:#111;
+    }
+
+    .tab-btn.active{
+      background:#bfa46f;
+      color:#111;
+      font-weight:600;
+      box-shadow:0 10px 25px rgba(191,164,111,0.35);
+    }
+
+    /* SERVICE CARD */
+
+    .service-content{
+      position:relative;
+      max-width:1100px;
+      margin:auto;
+    }
+
+    .service-box{
+      display:none;
+      animation:fadeUp 0.6s ease;
+    }
+
+    .service-box.active{
+      display:block;
+    }
+
+    .card{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+
+      padding:50px;
+      border-radius:30px;
+
+      backdrop-filter:blur(18px);
+
+      box-shadow:
+      0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    .card-text h2{
+      font-size:42px;
+      margin-bottom:20px;
+      color:#ffffff;
+    }
+
+    .card-text p{
+      color:#d2d2d2;
+      line-height:1.8;
+      margin-bottom:25px;
+    }
+
+    .service-list{
+      list-style:none;
+      margin-bottom:35px;
+    }
+
+    .service-list li{
+      margin-bottom:14px;
+      color:#e9e9e9;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .service-list li::before{
+      content:"✦";
+      color:#bfa46f;
+      font-size:18px;
+    }
+
+    .cta-btn{
+      display:inline-block;
+      padding:15px 30px;
+      border-radius:50px;
+      background:#bfa46f;
+      color:#111;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s ease;
+    }
+
+    .cta-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 30px rgba(191,164,111,0.35);
+    }
+
+    .card-image{
+      position:relative;
+    }
+
+    .card-image img{
+      width:100%;
+      border-radius:25px;
+      object-fit:cover;
+      height:500px;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .card{
+        grid-template-columns:1fr;
+        padding:30px;
+      }
+
+      .card-text h2{
+        font-size:34px;
+      }
+
+      .section-title h1{
+        font-size:40px;
+      }
+
+      .card-image img{
+        height:350px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<section class="services-section">
+
+  <div class="section-title">
+    <h1>My Premium Services</h1>
+    <p>Helping businesses stay organized, profitable, and efficient.</p>
+  </div>
+
+  <!-- BUTTONS -->
+
+  <div class="service-tabs">
+
+    <button class="tab-btn active"
+      onclick="showService('assistant', this)">
+      Executive Assistant
+    </button>
+
+    <button class="tab-btn"
+      onclick="showService('media', this)">
+      Media Buyer
+    </button>
+
+    <button class="tab-btn"
+      onclick="showService('procurement', this)">
+      Procurement
+    </button>
+
+  </div>
+
+  <!-- CONTENT -->
+
+  <div class="service-content">
+
+    <!-- EA -->
+
+    <div id="assistant" class="service-box active">
+
+      <div class="card">
+
+        <div class="card-text">
+          <h2>Executive Assistant</h2>
+
+          <p>
+            Professional administrative support designed to help busy entrepreneurs
+            streamline operations and maximize productivity.
+          </p>
+
+          <ul class="service-list">
+            <li>Email & Calendar Management</li>
+            <li>Travel & Meeting Coordination</li>
+            <li>Data Entry & Organization</li>
+            <li>Client Communication Support</li>
+          </ul>
+
+          <a href="#" class="cta-btn">
+            Hire Me
+          </a>
+
+        </div>
+
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- MEDIA BUYER -->
+
+    <div id="media" class="service-box">
+
+      <div class="card">
+
+        <div class="card-text">
+          <h2>Facebook Ads Media Buyer</h2>
+
+          <p>
+            Strategic paid advertising campaigns focused on lead generation,
+            conversions, and business growth.
+          </p>
+
+          <ul class="service-list">
+            <li>Campaign Setup & Scaling</li>
+            <li>Audience Targeting</li>
+            <li>Creative Testing</li>
+            <li>Performance Optimization</li>
+          </ul>
+
+          <a href="#" class="cta-btn">
+            Start Project
+          </a>
+
+        </div>
+
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- PROCUREMENT -->
+
+    <div id="procurement" class="service-box">
+
+      <div class="card">
+
+        <div class="card-text">
+          <h2>Procurement Support</h2>
+
+          <p>
+            Organized procurement coordination and supplier management
+            support for efficient business operations.
+          </p>
+
+          <ul class="service-list">
+            <li>Supplier Coordination</li>
+            <li>Purchase Tracking</li>
+            <li>Documentation & Reporting</li>
+            <li>Cost Monitoring Support</li>
+          </ul>
+
+          <a href="#" class="cta-btn">
+            Work With Me
+          </a>
+
+        </div>
+
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1494412651409-8963ce7935a7?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+function showService(serviceId, button){
+
+  // Hide all service boxes
+  const boxes = document.querySelectorAll('.service-box');
+
+  boxes.forEach(box => {
+    box.classList.remove('active');
+  });
+
+  // Remove active buttons
+  const buttons = document.querySelectorAll('.tab-btn');
+
+  buttons.forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  // Show selected service
+  document.getElementById(serviceId).classList.add('active');
+
+  // Activate button
+  button.classList.add('active');
+
+}
+
+</script>
+
+</body>
+</html>
